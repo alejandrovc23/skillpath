@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Meta tags and Title -->
+    <title>SkillPath - Iniciar Sesión</title>
+    <meta name="description" content="Empowering students with the tools, networks, and mentorship you need to thrive professionally.">
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons setup (Phosphor Icons - Outline) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Optional Notch Simulation for Desktop Presentation -->
+        <div class="notch-container">
+            <div class="notch">
+                <!-- Inner speakers / sensors simulation -->
+                <div class="sensor"></div>
+                <div class="speaker"></div>
+            </div>
+            <!-- Battery / Wifi mock text for realism -->
+            <div class="status-bar">
+                <span class="time" id="status-time">9:41</span>
+                <div class="icons">
+                    <i class="ph-fill ph-cell-signal-full"></i>
+                    <i class="ph-fill ph-wifi-high"></i>
+                    <i class="ph-fill ph-battery-full"></i>
+                </div>
+            </div>
+        </div>
+
+        <main class="content-area">
+            <div id="login-view">
+                <!-- Logo Section -->
+                <div class="logo-container">
+                    <div class="logo-circle">
+                        <!-- Custom SVG abstract person with arrow to match the design -->
+                        <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="logo-text">SkillPath</div>
+                    </div>
+                </div>
+
+                <!-- Login Form Area -->
+                <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <input type="text" id="username" class="input-field" placeholder="User Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" class="input-field" placeholder="Password" required>
+                </div>
+                <div class="input-group">
+                    <button type="submit" class="btn-login">Login</button>
+                </div>
+            </form>
+
+                <!-- Text Description Area -->
+                <div class="mission-text">
+                    Empowering students with<br>
+                    the tools, networks,<br>
+                    and mentorship <strong>YOU</strong> need<br>
+                    to thrive professionally.
+                </div>
+            </div> <!-- End login-view -->
+
+            <!-- DASHBOARD VIEW -->
+            <div id="dashboard-view" style="display: none;">
+                <header class="dashboard-header">
+                    <div class="small-logo-circle">
+                        <svg class="small-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small-logo-text">SkillPath</div>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="images/images.png" alt="User Avatar">
+                    </div>
+                </header>
+
+                <h2 class="dashboard-title">
+                    Your<br>Launchpad to<br>Career<br>Confidence
+                </h2>
+
+                <div class="dashboard-menu">
+                    <div class="arrow-btn" onclick="showLearningFeatures()">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">Learning Features</div>
+                    </div>
+                    
+                    <div class="arrow-btn" onclick="showCareerFeatures()">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">Career Opportunities/<br>Professional<br>Development</div>
+                    </div>
+
+                    <div class="arrow-btn" onclick="showCommunityFeatures()">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">Community &<br>Networking</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEARNING FEATURES VIEW -->
+            <div id="learning-view" style="display: none;">
+                <header class="dashboard-header" style="margin-bottom: 20px;">
+                    <div class="small-logo-circle">
+                        <svg class="small-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small-logo-text">SkillPath</div>
+                    </div>
+                </header>
+
+                <div class="learning-header-btn">
+                    Learning Features
+                </div>
+
+                <div class="dashboard-menu learning-menu">
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-chalkboard-teacher icon-left"></i>
+                            <div class="text-group">
+                                <span>Mini Lesson</span>
+                                <span>(5-10 minutes)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-list-checks icon-left"></i>
+                            <div class="text-group"><span>Quiz</span></div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-globe-hemisphere-west icon-left"></i>
+                            <div class="text-group">
+                                <span>Real World</span>
+                                <span>Case Studies</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-lightbulb icon-left"></i>
+                            <div class="text-group"><span>Offline learning</span></div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-video-camera icon-left"></i>
+                            <div class="text-group"><span>Optional Video and Test</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAREER OPPORTUNITIES VIEW -->
+            <div id="career-view" style="display: none;">
+                <header class="dashboard-header" style="margin-bottom: 20px;">
+                    <div class="small-logo-circle">
+                        <svg class="small-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small-logo-text">SkillPath</div>
+                    </div>
+                </header>
+
+                <div class="learning-header-btn" style="width: 85%;">
+                    Career Opportunities/<br>Professional Development
+                </div>
+
+                <div class="dashboard-menu learning-menu">
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-file-text icon-left"></i>
+                            <div class="text-group"><span>Build Resume</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-users-three icon-left"></i>
+                            <div class="text-group"><span>Quick Interviews</span></div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-briefcase icon-left"></i>
+                            <div class="text-group"><span>Internship Listing</span></div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-presentation-chart icon-left"></i>
+                            <div class="text-group">
+                                <span>Career Fair</span>
+                                <span>Event Page</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-target icon-left"></i>
+                            <div class="text-group">
+                                <span>Career Goal</span>
+                                <span>Dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMMUNITY & NETWORKING VIEW -->
+            <div id="community-view" style="display: none;">
+                <header class="dashboard-header" style="margin-bottom: 20px;">
+                    <div class="small-logo-circle">
+                        <svg class="small-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small-logo-text">SkillPath</div>
+                    </div>
+                </header>
+
+                <div class="learning-header-btn" style="width: 75%;">
+                    Community &<br>Networking
+                </div>
+
+                <div class="dashboard-menu learning-menu">
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-circle-nodes icon-left"></i>
+                            <div class="text-group"><span>Skill Community</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-chats-circle icon-left"></i>
+                            <div class="text-group"><span>Discussion Forum</span></div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-share-network icon-left"></i>
+                            <div class="text-group">
+                                <span>Collaborate On</span>
+                                <span>Peer Projects</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-users icon-left"></i>
+                            <div class="text-group">
+                                <span>Accountability</span>
+                                <span>Learning Groups</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-btn small-arrow">
+                        <svg class="arrow-bg" preserveAspectRatio="none" viewBox="0 0 100 100" style="overflow: visible;">
+                            <polygon points="0,0 85,0 100,50 85,100 0,100" fill="#009FA0" stroke="#5A5A5A" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="inner-text">
+                            <i class="ph ph-trophy icon-left"></i>
+                            <div class="text-group"><span>Leader boards</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE VIEW -->
+            <div id="profile-view" style="display: none;">
+                <header class="dashboard-header" style="margin-bottom: 10px;">
+                    <div class="small-logo-circle">
+                        <svg class="small-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="34" cy="18" r="5" fill="#F0EAD6"/>
+                            <path d="M22 48 L42 28" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M42 28 V40" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 28 H30" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 40 L22 32" stroke="#F0EAD6" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                        <div class="small-logo-text">SkillPath</div>
+                    </div>
+                </header>
+
+                <div class="learning-header-btn" style="width: 55%; background: transparent; border: none; font-size: 22px;">
+                    User Profile
+                </div>
+
+                <div class="profile-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 15px;">
+                    <div class="user-avatar" style="margin-bottom: 25px;">
+                        <img src="images/images.png" alt="User Avatar" style="width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); object-fit: cover; background: #a9c6e2;">
+                    </div>
+                    <h3 style="color: #1A8488; font-size: 26px; margin-bottom: 5px; font-weight: 700;">@team9</h3>
+                    <p style="color: var(--text-medium); font-size: 16px; margin-bottom: 50px; font-weight: 600;">Student Account</p>
+                    
+                    <button class="btn-login" style="background: linear-gradient(180deg, #df5b5b, #c64242); border-color: #a72e2e; width: 65%; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="handleSignOut()">
+                        <i class="ph ph-sign-out" style="font-size: 22px;"></i>
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <i class="ph ph-house nav-item active" onclick="goBackToDashboard()"></i>
+            <i class="ph ph-book-open-text nav-item"></i>
+            <i class="ph ph-magnifying-glass nav-item"></i>
+            <i class="ph ph-chat-circle nav-item"></i>
+            <i class="ph ph-user nav-item" onclick="showProfileView()" style="cursor: pointer;"></i>
+        </nav>
+        
+        <!-- Bottom Home Indicator Line -->
+        <div class="home-indicator-container">
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <!-- Script to update time dynamically in real-time -->
+    <script>
+        function updateStatusTime() {
+            const timeEl = document.getElementById('status-time');
+            if (timeEl) {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                // Formato 12 horas (clásico en celulares)
+                hours = hours % 12;
+                hours = hours ? hours : 12; // el '0' se convierte en '12'
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                timeEl.textContent = hours + ':' + minutes;
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            // Backend validation simulation
+            if (user === 'team9' && pass === 'byu9') {
+                // Switch views
+                document.getElementById('login-view').style.display = 'none';
+                document.getElementById('dashboard-view').style.display = 'block';
+                history.pushState({view: 'dashboard'}, '', '#dashboard');
+            } else {
+                alert('Tus datos son incorrectos. (Pista: usuario=team9, contraseña=byu9)');
+            }
+        }
+        
+        function showLearningFeatures() {
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('learning-view').style.display = 'flex';
+            history.pushState({view: 'learning'}, '', '#learning');
+        }
+
+        function showCareerFeatures() {
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('career-view').style.display = 'flex';
+            history.pushState({view: 'career'}, '', '#career');
+        }
+
+        function showCommunityFeatures() {
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('community-view').style.display = 'flex';
+            history.pushState({view: 'community'}, '', '#community');
+        }
+
+        function showProfileView() {
+            // Hide all others and show profile
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('career-view').style.display = 'none';
+            document.getElementById('community-view').style.display = 'none';
+            
+            document.getElementById('profile-view').style.display = 'flex';
+            history.pushState({view: 'profile'}, '', '#profile');
+        }
+
+        function handleSignOut() {
+            // Reset input values
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            // Hide everything else
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('career-view').style.display = 'none';
+            document.getElementById('community-view').style.display = 'none';
+            document.getElementById('profile-view').style.display = 'none';
+            
+            // Restore login flex wrapper (wait, login-view was initially inside content-area but didn't have explicitly flex. Actually #login-view displays as flex now thanks to css)
+            document.getElementById('login-view').style.display = 'flex';
+            
+            // Wipe history hash
+            history.pushState({}, '', window.location.pathname);
+        }
+
+        function goBackToDashboard(fromPopState) {
+            document.getElementById('learning-view').style.display = 'none';
+            document.getElementById('career-view').style.display = 'none';
+            document.getElementById('community-view').style.display = 'none';
+            document.getElementById('profile-view').style.display = 'none';
+            
+            document.getElementById('dashboard-view').style.display = 'block';
+            if (fromPopState !== true) {
+                history.pushState({view: 'dashboard'}, '', '#dashboard');
+            }
+        }
+
+        // Permite retroceder usando el botón del mouse o el navegador
+        window.addEventListener('popstate', (e) => {
+            if (e.state && e.state.view === 'dashboard') {
+                goBackToDashboard(true);
+            } else if (!e.state) {
+                goBackToDashboard(true); // Default rescue
+            }
+        });
+
+        // Attach back logic to all small logos for intuitiveness
+        document.querySelectorAll('.small-logo-circle').forEach(btn => {
+            btn.style.cursor = 'pointer';
+            btn.onclick = () => goBackToDashboard();
+        });
+
+        // Actualizar el tiempo actual enseguida y luego cada 60 segundos
+        updateStatusTime();
+        setInterval(updateStatusTime, 60000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+/* Base Reset, Root Variables, and Typography */
+:root {
+    --primary-teal: #2C9EA2;
+    --primary-teal-light: #37BAC0;
+    --primary-teal-dark: #228487;
+    
+    --primary-green: #76A657;
+    --primary-green-dark: #5C8741;
+    --primary-green-light: #8EC26C;
+
+    --bg-page: #e2e8f0;
+    --bg-app: #F5F6F8;
+    
+    --text-dark: #2D3748;
+    --text-medium: #4A5568;
+    --text-light: #A0AEC0;
+    
+    --white: #FFFFFF;
+    --off-white: #F0EAD6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-page);
+    /* Removed flex centering to prevent scrolling bugs with tall content */
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-dark);
+    display: block;
+}
+
+/* Simulated Mobile Device Container */
+.mobile-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    min-height: 100vh; /* Will expand if content demands more, removing internal scroll */
+    background: var(--bg-app);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* For border radius */
+}
+
+/* Apply phone-like styles only on larger screens */
+@media (min-width: 480px) {
+    body {
+        /* Premium subtle background gradient for desktop viewing */
+        background: radial-gradient(circle at 50% 50%, #e2e8f0 0%, #cbd5e1 100%);
+    }
+    .mobile-container {
+        max-width: 414px;
+        height: auto;
+        margin: 40px auto; /* Creates space around the phone, and ensures scrollability */
+        border-radius: 44px;
+        /* Outer bezel */
+        border: 12px solid #1a202c; 
+        /* Inner bezel shadow */
+        box-shadow: 
+            0 25px 50px -12px rgba(0, 0, 0, 0.4), 
+            inset 0 0 0 4px #2d3748,
+            inset 0 0 15px rgba(0,0,0,0.1);
+    }
+}
+
+/* Desktop Notch & Status Bar Simulation */
+.notch-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 44px; /* Standard iOS height */
+    z-index: 10;
+    display: none; 
+}
+
+@media (min-width: 480px) {
+    .notch-container {
+        display: block;
+    }
+}
+
+.notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 28px;
+    background: #1a202c;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.notch .sensor {
+    width: 12px;
+    height: 12px;
+    background: #2d3748;
+    border-radius: 50%;
+    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.5);
+}
+
+.notch .speaker {
+    width: 40px;
+    height: 6px;
+    background: #2d3748;
+    border-radius: 10px;
+    box-shadow: inset 0 -1px 2px rgba(0,0,0,0.8);
+}
+
+.status-bar {
+    width: 100%;
+    padding: 12px 25px 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.status-bar .icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 16px;
+}
+
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    padding-top: 15px; 
+    /* Removed overflow-y: auto so the content never scrolls internally */
+}
+@media (min-width: 480px) {
+    .content-area {
+        padding-top: 35px; /* Enough for notch, but not too much */
+    }
+}
+
+#login-view {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+}
+
+/* --- LOGO SECTION --- */
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 25px;
+    animation: fadeInDown 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.logo-circle {
+    /* Subtle 3D appearance */
+    background: linear-gradient(145deg, var(--primary-teal-light), var(--primary-teal-dark));
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        0 15px 35px -10px rgba(44, 158, 162, 0.5),
+        inset 0px 4px 6px rgba(255,255,255,0.2);
+    /* Border matching the image outline, giving it focus */
+    border: 3px solid rgba(0,0,0,0.1); 
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 2px;
+    margin-top: -8px;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));
+}
+
+.logo-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.15);
+}
+
+/* --- LOGIN FORM --- */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.1s both;
+}
+
+.input-group {
+    width: 65%; /* Width from the mockup relative to container */
+    max-width: 280px;
+}
+
+/* Shared styling for inputs and button matching the mockup specifically */
+.input-field, .btn-login {
+    width: 100%;
+    background: var(--primary-green);
+    color: var(--white);
+    border: 2px solid var(--primary-green-dark);
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.input-field::placeholder {
+    color: var(--white);
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.input-field:focus {
+    outline: none;
+    background: var(--primary-green-light);
+    border-color: var(--primary-green-dark);
+    box-shadow: 0 0 0 4px rgba(118, 166, 87, 0.3);
+    transform: scale(1.02);
+}
+
+.btn-login {
+    margin-top: 4px;
+    font-weight: 400;
+    cursor: pointer;
+    /* Adding a subtle gradient while maintaining the blocky green feel */
+    background: linear-gradient(180deg, #81af6f, var(--primary-green));
+}
+
+.btn-login:hover {
+    filter: brightness(1.05);
+    background: linear-gradient(180deg, var(--primary-green-light), var(--primary-green));
+    box-shadow: 0 6px 15px rgba(92, 135, 65, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-login:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(92, 135, 65, 0.3);
+    background: var(--primary-green-dark);
+}
+
+/* --- MISSION TEXT --- */
+.mission-text {
+    width: 85%;
+    margin: 40px auto 0 auto; 
+    text-align: center;
+    color: var(--text-medium);
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 400;
+    animation: fadeIn 1s ease-out 0.4s both;
+}
+
+.mission-text strong {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 18px;
+}
+
+/* --- BOTTOM NAVIGATION --- */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 20px 8px 20px;
+    background: var(--bg-app);
+    z-index: 5;
+    /* Subtle inner shadow for depth */
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+}
+
+.nav-item {
+    color: var(--text-dark);
+    font-size: 32px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    /* For stroke weight modification in phosphor */
+    --ph-weight: 2px;
+}
+
+.nav-item:hover {
+    color: var(--primary-teal);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.nav-item.active {
+    /* If we wanted active state */
+    color: var(--primary-teal);
+    text-shadow: 0 4px 8px rgba(44, 158, 162, 0.3);
+}
+
+/* --- HOME INDICATOR --- */
+.home-indicator-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 16px 0;
+    background: var(--bg-app);
+    z-index: 5;
+}
+
+.home-indicator {
+    width: 135px;
+    height: 5px;
+    background: #1a202c;
+    border-radius: 10px;
+    opacity: 0.8;
+}
+
+/* --- KEYFRAMES --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- DASHBOARD VIEW --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    padding-top: 5px;
+    animation: fadeInDown 0.6s ease;
+}
+
+.small-logo-circle {
+    background: linear-gradient(145deg, var(--primary-teal-light), var(--primary-teal-dark));
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(44, 158, 162, 0.3);
+    border: 2px solid rgba(0,0,0,0.05); 
+}
+.small-logo-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0px;
+}
+.small-logo-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.user-avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #a9c6e2;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.dashboard-title {
+    text-align: center;
+    color: #1A8488; /* Slightly darker teal for exact text match */
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 0px;
+    margin-bottom: 45px;
+    line-height: 1.35;
+    animation: fadeIn 0.8s ease;
+}
+
+.dashboard-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    animation: fadeInUp 0.8s ease;
+}
+
+.arrow-btn {
+    position: relative;
+    width: 100%;
+    max-width: 330px; 
+    height: 90px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    outline: none;
+}
+
+.arrow-btn:active {
+    transform: scale(0.97);
+}
+
+.arrow-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    filter: drop-shadow(0px 3px 4px rgba(0,0,0,0.2));
+}
+
+.inner-text {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 17px; 
+    font-weight: 700;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* --- LEARNING FEATURES VIEW --- */
+#learning-view, #career-view, #community-view, #profile-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    animation: fadeIn 0.4s ease;
+}
+
+.learning-header-btn {
+    background: #cccccc;
+    color: #1A8488;
+    border: 2px solid #5A5A5A;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    width: 65%;
+    margin: -10px auto 25px auto;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.learning-menu {
+    gap: 15px;
+}
+
+.small-arrow {
+    height: 70px;
+    margin-bottom: 0;
+}
+
+.small-arrow .inner-text {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-left: 20px;
+    padding-right: 15%;
+}
+
+.icon-left {
+    font-size: 34px;
+    margin-right: 15px;
+    color: white;
+}
+
+.text-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.25;
+}
